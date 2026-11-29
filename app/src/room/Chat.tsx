@@ -62,12 +62,12 @@ export function ChatDrawer({ doc }: { doc: Y.Doc }) {
           <li key={m.id}>
             <span className="font-semibold">{m.name}</span>{" "}
             <span className="text-xs text-muted-foreground">{new Date(m.ts).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span>
-            <div className="break-words">{m.text}</div>
+            <div className="break-words whitespace-pre-wrap">{m.text}</div>
           </li>
         ))}
       </ol>
       <form
-        className="mt-3 flex gap-2"
+        className="mt-3 flex items-end gap-2"
         onSubmit={(e) => {
           e.preventDefault();
           if (!draft.trim()) return;
@@ -75,7 +75,22 @@ export function ChatDrawer({ doc }: { doc: Y.Doc }) {
           setDraft("");
         }}
       >
-        <input aria-label="Message" className="input min-w-0 flex-1" maxLength={2000} onChange={(e) => setDraft(e.target.value)} placeholder="Say something" value={draft} />
+        {/* A textarea, so pasted lines keep their breaks. Enter sends, Shift+Enter is a new line. */}
+        <textarea
+          aria-label="Message"
+          className="input max-h-32 min-h-8 min-w-0 flex-1 resize-none py-1.5"
+          maxLength={10000}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              e.currentTarget.form?.requestSubmit();
+            }
+          }}
+          placeholder="Say something"
+          rows={Math.min(5, draft.split("\n").length)}
+          value={draft}
+        />
         <button className="btn" type="submit">Send</button>
       </form>
     </aside>

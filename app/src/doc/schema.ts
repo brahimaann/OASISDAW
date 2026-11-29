@@ -172,6 +172,22 @@ export const getTracks = (doc: Y.Doc) => doc.getMap("tracks") as Y.Map<TypedMap<
 export const getTakes = (doc: Y.Doc) => doc.getMap<Take>("takes");
 export const getMixer = (doc: Y.Doc) => doc.getMap<Channel>("mixer");
 export const getChat = (doc: Y.Doc) => doc.getArray<ChatMessage>("chat");
+/** The song's lyrics: one shared text everyone can edit at once. */
+export const getLyrics = (doc: Y.Doc) => doc.getText("lyrics");
+
+/** Applies a textarea's new value to a Y.Text as one small edit (common start and end kept), so two people typing don't overwrite each other. */
+export function applyTextEdit(text: Y.Text, next: string) {
+  const prev = text.toString();
+  if (prev === next) return;
+  let start = 0;
+  while (start < prev.length && start < next.length && prev[start] === next[start]) start++;
+  let endPrev = prev.length, endNext = next.length;
+  while (endPrev > start && endNext > start && prev[endPrev - 1] === next[endNext - 1]) { endPrev--; endNext--; }
+  text.doc?.transact(() => {
+    if (endPrev > start) text.delete(start, endPrev - start);
+    if (endNext > start) text.insert(start, next.slice(start, endNext));
+  });
+}
 
 /** Reads meta with defaults filled in, so callers never see undefined. */
 export function readMeta(doc: Y.Doc): MetaFields {
@@ -253,7 +269,7 @@ export function setBpm(doc: Y.Doc, bpm: number, serverNow: number) {
 }
 
 export function sendChat(doc: Y.Doc, msg: ChatMessage) {
-  const text = msg.text.trim().slice(0, 2000);
+  const text = msg.text.trim().slice(0, 10000);
   if (!text) return;
   getChat(doc).push([{ ...msg, text }]);
 }

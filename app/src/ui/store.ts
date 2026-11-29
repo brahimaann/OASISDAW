@@ -34,6 +34,7 @@ interface UiState {
   floatPos: { x: number; y: number };
   /** Popovers: not saved. */
   chatOpen: boolean;
+  lyricsOpen: boolean;
   recordOpen: boolean;
   /** This browser is recording a take right now. */
   recording: boolean;
@@ -68,6 +69,7 @@ export const useUi = create<UiState>()(
       dockHeight: 280,
       floatPos: { x: 80, y: 48 },
       chatOpen: false,
+      lyricsOpen: false,
       recordOpen: false,
       recording: false,
       set: (patch) => set(patch),

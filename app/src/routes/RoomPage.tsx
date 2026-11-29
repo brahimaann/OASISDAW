@@ -15,6 +15,7 @@ import { Browser } from "@/room/Browser";
 import { stepPattern } from "@/room/ChannelRack";
 import { ChatDrawer } from "@/room/Chat";
 import { Playlist } from "@/room/Playlist";
+import { LyricsPanel } from "@/room/Lyrics";
 import { RecordPanel } from "@/room/RecordPanel";
 import { SoundBanner, TopBar } from "@/room/TopBar";
 import { Dock, FloatingWindow } from "@/room/Windows";
@@ -83,6 +84,7 @@ export function RoomPage() {
           <FloatingWindow doc={room.doc} />
           <RecordPanel doc={room.doc} roomId={id} />
           <ChatDrawer doc={room.doc} />
+          <LyricsPanel doc={room.doc} />
         </main>
       </div>
       <Dock doc={room.doc} />

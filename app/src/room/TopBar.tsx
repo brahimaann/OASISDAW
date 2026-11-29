@@ -16,6 +16,7 @@ import { SNAP_OPTIONS, useUi, type Snap, type WindowId } from "@/ui/store";
 import { cn } from "@/lib/utils";
 import { ChatButton } from "./Chat";
 import { ExportButton } from "./ExportDialog";
+import { LyricsButton } from "./Lyrics";
 import { PresenceButton } from "./Presence";
 
 export function TopBar({ doc, provider, roomId, status }: { doc: Y.Doc; provider: HocuspocusProvider; roomId: string; status: string }) {
@@ -149,6 +150,7 @@ export function TopBar({ doc, provider, roomId, status }: { doc: Y.Doc; provider
           title={status === "connected" ? "Connected to the room" : "Reconnecting… your edits are kept and sync when it's back"}
         />
         <PresenceButton provider={provider} />
+        <LyricsButton />
         <ChatButton doc={doc} />
         <ExportButton doc={doc} />
         <button className="h-8 rounded-full bg-primary px-3 text-xs font-semibold text-primary-foreground hover:opacity-90" onClick={invite} title="Copy the room link">

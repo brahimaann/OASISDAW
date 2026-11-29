@@ -136,13 +136,13 @@ export function RecordPanel({ doc, roomId }: { doc: Y.Doc; roomId: string }) {
 
   const recording = phase === "recording";
   useEffect(() => useUi.getState().set({ recording }), [recording]);
-  const { recordOpen, set: setUi } = useUi();
+  const { recordOpen, lyricsOpen, set: setUi } = useUi();
   const uploading = Object.values(uploads);
 
   return (
     <section
       aria-label="Record vocals"
-      className="absolute top-2 left-2 z-40 flex w-[min(640px,calc(100%-16px))] flex-col gap-3 rounded-lg border border-white/15 bg-card p-4 shadow-2xl"
+      className={`absolute top-2 z-40 flex flex-col gap-3 rounded-lg border border-white/15 bg-card p-4 shadow-2xl ${lyricsOpen ? "left-[21rem] w-[min(640px,calc(100%-21rem-8px))]" : "left-2 w-[min(640px,calc(100%-16px))]"}`}
       data-testid="record-panel"
       hidden={!recordOpen}
     >

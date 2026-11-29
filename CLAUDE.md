@@ -78,7 +78,8 @@ Y.Doc
 │                    both:  { startBeat, lengthBeats, gain 0-1, fadeInBeats, fadeOutBeats, mute }
 ├─ takes     Y.Map   takeId -> { hash, url, peaksUrl, recordedBy, latencyCompMs, uploadState }
 ├─ mixer     Y.Map   channelId -> { gain 0-1, pan 0-1, mute, solo, fx: [] }
-└─ chat      Y.Array { id, userId, name, text, ts, atBeat? }
+├─ chat      Y.Array { id, userId, name, text, ts, atBeat? }
+└─ lyrics    Y.Text  the song's lyrics, edited by everyone at once (added 2026-11-28)
 ```
 
 Rules:
